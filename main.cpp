@@ -1,33 +1,32 @@
 #include <iostream>
+#include <string>
 using namespace std;
 
 int main()
 {
-    int n;
-    int r;
-    // cout << "Input a positive number n: ";
-    while (cin >> n)
+    string str="";
+    int n = 0;           // input a number
+    int maximum = 0; // maximum
+    int minimum = 0; // minimum
+    int greater = 0; // the number of numbers greater or equal to 0
+    int smaller = 0; // the nubmer of negative numbers
+
+    do
     {
-        for (int i = 1; i <= n; i++)
+        cin >> str;
+        if (str!= "-9999")
         {
-            r = i % 3;
-
-            cout << i;
-            switch (r)
-            {
-            case 1:
-                cout << "+";
-                break;
-            case 2:
-                cout << "--";
-                break;
-            case 0:
-                cout << "***";
-                break;
-            }
+            n = stoi(str);
+            if (n > maximum)
+                maximum = n;
+            if (n < minimum)
+                minimum = n;
+            if (n >= 0)
+                greater++;
+            else
+                smaller++;
         }
-        cout << "\n";
-    }
-
+    } while (str!="-9999");
+    std::cout << maximum << "," << minimum << "," << greater << "," << smaller << endl;
     return 0;
 }
