@@ -1,19 +1,23 @@
 #include <iostream>
+#include <cmath>
 using namespace std;
 
-int main() {
-    // 加速標準輸入輸出
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-
-    long long a, b, c;
-    // 持續讀取直到沒有更多輸入 (EOF)
-    while (cin >> a >> b >> c) {
-        if (a + b > c && a + c > b && b + c > a) {
-            cout << "可以" << endl;
-        } else {
-            cout << "不可以" << endl;
+int main()
+{
+    int a, b;
+    int m;
+    while (cin >> a >> b ){
+        int count = 0;
+        m = sqrt(a)+1;
+        for (int i=a; i<=b; i++){
+            float M=pow(m,2.0);
+            if (i<M && M<b){
+                count++;
+                m++;
+            }
         }
+
+        cout << count << endl;
     }
 
     return 0;
