@@ -221,24 +221,20 @@ int main() {
 ```
 #include <iostream>
 #include <cmath>
-using namespace std;
+#include <algorithm>
 
 int main()
 {
-    int a, b;
-    int m;
-    while (cin >> a >> b ){
-        int count = 0;
-        m = sqrt(a)+1;
-        for (int i=a; i<=b; i++){
-            float M=pow(m,2.0);
-            if (i<M && M<b){
-                count++;
-                m++;
-            }
+    long a, b;
+    long m, M;
+    while (std::cin >> a >> b ){
+        if (a > b) {
+            std::swap(a, b);
         }
-
-        cout << count << endl;
+        m = std::ceil(std::sqrt(a));
+        M = std::floor(std::sqrt(b));
+        int count = M-m+1;
+        std::cout << count << std::endl;
     }
 
     return 0;
