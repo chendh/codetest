@@ -184,3 +184,63 @@ int main() {
     return 0;
 }
 ```
+
+### b012. 完全平方數個數
+試撰寫一程式可輸入兩個正整數，並判斷輸入的正整數區間中完全平方數的個數。
+
+提示：完全平方數為 1、4、9、16、25、···
+
+## 輸入說明
+輸入有多筆測資，每一列為一筆測資，每筆測資有兩個正整數。
+
+## 輸出說明
+輸出該筆測資之對應訊息於一列並換行。
+
+## 範例輸入 #1
+30 44
+
+96 97
+
+70 94
+
+14 87
+
+2 95
+
+## 範例輸出 #1
+1
+
+0
+
+1
+
+6
+
+8
+
+```
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int main()
+{
+    int a, b;
+    int m;
+    while (cin >> a >> b ){
+        int count = 0;
+        m = sqrt(a)+1;
+        for (int i=a; i<=b; i++){
+            float M=pow(m,2.0);
+            if (i<M && M<b){
+                count++;
+                m++;
+            }
+        }
+
+        cout << count << endl;
+    }
+
+    return 0;
+}
+```
