@@ -1,18 +1,20 @@
 #include <iostream>
-#include <string>
 using namespace std;
 
-int main()
-{
-    string str = "";
-    cin >> str;
-    int n = str.length();
-    for (int i = 0; i <= n; i++)
-    {
-        for (int j = 1; j <= n - i; j++)
-        {
-            cout << str.substr(i, j) << endl;
+int main() {
+    // 加速標準輸入輸出
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    long long a, b, c;
+    // 持續讀取直到沒有更多輸入 (EOF)
+    while (cin >> a >> b >> c) {
+        if (a + b > c && a + c > b && b + c > a) {
+            cout << "可以" << endl;
+        } else {
+            cout << "不可以" << endl;
         }
     }
+
     return 0;
 }
